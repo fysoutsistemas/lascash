@@ -10,7 +10,7 @@ export const isLoading = ref(false);
 const perfilStore = usePerfilStore();
 
 const { 
-  isTokenValido, 
+  isTokenValido,
   getToken 
 } = perfilStore;
 
@@ -39,8 +39,13 @@ clientHttp.interceptors.request.use(
   
   async (config: InternalAxiosRequestConfig) => {
 
-    showLoader();
+    //Oculta o loader quando o endpoint de assinatura da familia for consultado
+    let isOcultarLoader = config.url?.includes("familias") && config.url?.includes("assinatura")
 
+    if (!isOcultarLoader){
+      showLoader();
+    }
+    
     config.headers['Content-Type'] = "application/json";
     
     //Caso encontre um body, converter ele para json utilizando
@@ -58,7 +63,7 @@ clientHttp.interceptors.request.use(
       if (isTokenValido()){
         config.headers['Authorization'] = `Bearer ${getToken()}`;
         config.headers['ngrok-skip-browser-warning'] = 'true';
-      }else{        
+      }else{
         router.push("/login");
       }
 
@@ -67,7 +72,7 @@ clientHttp.interceptors.request.use(
     return config;
 
   },
-  (error) => {
+  (error) => {    
 
     hideLoader();
 
@@ -86,12 +91,19 @@ clientHttp.interceptors.response.use(
   },
   (error) => {
 
-    hideLoader();
+    hideLoader();    
 
     if (axios.isAxiosError(error)){
+      
+      if (error.status === 401){        
 
-      if (error.status === 401){
-        router.push("/login");
+        //O código 011 é para assinatura inválida
+        if (error.response?.data.erros[0].codigo === '011'){
+          router.push("/assinatura-expirada");
+        }else{
+          router.push("/login");
+        }
+
       }else{
 
         let msg = error.status === 400 

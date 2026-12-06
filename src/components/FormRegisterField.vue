@@ -79,8 +79,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { vMaska } from 'maska/vue'
-import type { MaskaDetail } from 'maska'
+import { vMaska } from 'maska/vue';
+import type { MaskaDetail } from 'maska';
 
 const mascara = ref({
   decimal: ',',
@@ -116,7 +116,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 // Evento disparado pela biblioteca toda vez que o input muda
 const onMaska = (event: CustomEvent<MaskaDetail>) => {
-  unmaskedValue.value = event.detail.unmasked
+  unmaskedValue.value = event.detail.unmasked;
 }
 </script>
 

@@ -1,13 +1,18 @@
 import type ResumoDaContaDeUsuario from "@/dto/ResumoDaContaDeUsuario";
+import CurrencyUtil from "@/util/CurrencyUtil";
 
 export const usePerfilStore = () => {
 
   const registrarToken = (token: string) => {
-    if (token && token.trim() !== ""){      
-      let login = atob(token).split(",")[0];
+    if (token && token.trim() !== ""){
+      let partesDoToken = atob(token).split(",");
+      let login = partesDoToken[0];
+      let precoDaAssinatura = parseInt(partesDoToken[4]) / 100;
       localStorage.setItem("login", login);
       localStorage.setItem("token", token);
       localStorage.setItem("isOcultarValores", "true");
+      localStorage.setItem("precoDaAssinatura", CurrencyUtil.toBRL(precoDaAssinatura));
+      localStorage.setItem("idDaFamilia", partesDoToken[2]);
     }
   }
 
@@ -25,6 +30,8 @@ export const usePerfilStore = () => {
     localStorage.removeItem("flExpirada");
     localStorage.removeItem("diasRestantes");
     localStorage.removeItem("percRestante");
+    localStorage.removeItem("precoDaAssinatura");
+    localStorage.removeItem("idDaFamilia");
   }
 
   const isTokenValido = (): boolean => {
@@ -39,6 +46,30 @@ export const usePerfilStore = () => {
 
     return false;
     
+  }
+
+  const isAssinaturaExpirada = () : boolean => {
+    
+    let token = localStorage.getItem("token");
+
+    if (token){
+
+      let camposDoToken = atob(token).split(",");
+
+      if (camposDoToken.length == 5){
+
+        let validadeInMillis = parseInt(atob(token).split(",")[3]);
+        
+        let agoraInMillis = new Date().getTime();        
+
+        return validadeInMillis < agoraInMillis;
+
+      }
+
+    }
+
+    return true;
+
   }
 
   const getToken = (): string => {
@@ -63,6 +94,14 @@ export const usePerfilStore = () => {
 
   const getQtdeDeMembros = (): number => {
     return Number(localStorage.getItem("qtdeDeMembros") ?? 1);
+  }
+
+  const getPrecoDaAssinatura = (): string => {
+    return localStorage.getItem("precoDaAssinatura") ?? "";
+  }
+
+  const getIdDaFamilia = (): number => {
+    return parseInt(localStorage.getItem("idDaFamilia") ?? "0");
   }
 
   const atualizar = (resumoDaConta: ResumoDaContaDeUsuario) => {
@@ -114,11 +153,7 @@ export const usePerfilStore = () => {
 
   const getTelefoneDeAtendimento = (): string => {
     return localStorage.getItem("telefoneDeAtendimento") ?? "Não Informado";
-  }
-
-  const isAssinaturaExpirada = () : boolean => {
-    return localStorage.getItem("flExpirada") == 'S';
-  }
+  }  
 
   const getDiasRestantes = (): number => {
     return Number(localStorage.getItem("diasRestantes") ?? 0);
@@ -148,7 +183,9 @@ export const usePerfilStore = () => {
     atualizarCategsConfigs,
     isCategsConfiguradas,
     isChefeDeFamilia,
-    getQtdeDeMembros
+    getQtdeDeMembros,
+    getPrecoDaAssinatura,
+    getIdDaFamilia
   }
 
 };

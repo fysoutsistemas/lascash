@@ -133,7 +133,7 @@ const router = useRouter();
 
 const loginClient = new LoginClient();
 
-const contaCliente = new ContaDeUsuarioClient();
+const contaClient = new ContaDeUsuarioClient();
 
 const usuario = ref<SolicitacaoDeToken>(new SolicitacaoDeToken());
 
@@ -163,7 +163,7 @@ const logar = async ({ valid }: any ) => {
 
         registrarToken(tokenGerado);
 
-        contaCliente.buscarResumo().then((resumo: ResumoDaContaDeUsuario) => {          
+        contaClient.buscarResumo().then((resumo: ResumoDaContaDeUsuario) => {          
           atualizar(resumo);
           resetarNavegacao();
           router.push("/");

@@ -20,10 +20,16 @@ import NotificacaoDeListaView from '@/views/NotificacaoDeListaView.vue';
 import AtivacaoDeContaView from '@/views/AtivacaoDeContaView.vue';
 import LoginResetadoView from '@/views/LoginResetadoView.vue';
 import NovaSenhaView from '@/views/NovaSenhaView.vue';
+import AssinaturaExpiradaView from '@/views/AssinaturaExpiradaView.vue';
 
 const perfilStore = usePerfilStore();
 
-const { isTokenValido, isCategsConfiguradas, isChefeDeFamilia } = perfilStore;
+const { 
+  isTokenValido, 
+  isCategsConfiguradas, 
+  isChefeDeFamilia,
+  isAssinaturaExpirada
+} = perfilStore;
 
 const routes: RouteRecordRaw[] = [
 
@@ -179,6 +185,17 @@ const routes: RouteRecordRaw[] = [
         required: false
       }
     }
+  },
+  
+  {
+    path: '/assinatura-expirada',
+    component: AssinaturaExpiradaView,
+    meta: {
+      titulo: 'Assinatura Expirada',
+      authentication: {
+        required: true
+      }
+    }
   },  
 
   {
@@ -305,6 +322,8 @@ router.beforeEach(async (to, _from, next) => {
 
     if (isRotaPublica(to)) {
 
+      //Se o usuário acessar a página de nova conta e já tiver logado
+      //o sistema encaminha para a tela principal
       if (path === '/nova-conta'){
 
         if (isTokenValido()){
@@ -318,8 +337,12 @@ router.beforeEach(async (to, _from, next) => {
 
     if (isRotaEncontradaPara(to)){
 
-      if (!isTokenValido()) {
+      if (!isTokenValido()) {        
         return next({ path: '/login' });
+      }
+
+      if (isAssinaturaExpirada() && path !== '/assinatura-expirada'){
+        return next({ path: '/assinatura-expirada' });
       }
       
       if (path === '/despesas'){
@@ -338,7 +361,7 @@ router.beforeEach(async (to, _from, next) => {
 
     return next();
 
-  } catch(error) {
+  } catch(error) {    
     return next({ path: '/login' });
   }
 

@@ -361,9 +361,9 @@ import { usePwaUpdate } from '@/composables/usePwaUpdate';
 import { usePwaInstall } from '@/composables/usePwaInstall';
 import { useSweetAlert2 } from '@/composables/useSweetAlert2';
 import OrcamentoClient from '@/client/OrcamentoClient';
+import ConviteClient from '@/client/ConviteClient';
 import ProgressoDoOrcamento from '@/dto/ProgressoDoOrcamento';
 import CurrencyUtil from '@/util/CurrencyUtil';
-import ConviteClient from '@/client/ConviteClient';
 
 const orcamentoClient = new OrcamentoClient();
 
@@ -388,7 +388,6 @@ const {
   getLogin,
   getTipoDeConta,  
   getTelefoneDeAtendimento,
-  isAssinaturaExpirada,
   getDiasRestantes,
   getPercRestante,
   getOcultarValores, 
