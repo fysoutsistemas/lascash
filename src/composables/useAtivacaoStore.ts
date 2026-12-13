@@ -10,7 +10,7 @@ export const useAtivacaoStore = () => {
 
   const salvarInfosDoReset = (login: string, telefone: string) => {
     localStorage.setItem("telefone", telefone);
-    localStorage.setItem("login", login);
+    localStorage.setItem("login", login.toLocaleLowerCase());
   }
   
   const salvarMembro = (novoMembro: NovoMembro) => {

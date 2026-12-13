@@ -5,11 +5,8 @@
       class="flex flex-col w-full max-w-md mx-auto bg-white shadow-xl min-h-screen"
     >
       <header class="pt-16 pb-8 px-6 text-center">
-        <div 
-          class="inline-flex items-center justify-center w-16 
-                 h-16 rounded-2xl bg-finance-gradient text-white mb-4 shadow-lg"
-        >
-          <i class="pi pi-wallet text-3xl"></i>
+        <div class="inline-flex w-16 h-16 mb-4 overflow-hidden">
+          <img src="/Icone-Login.png" alt="Logo LarCa$h" class="w-full h-full object-cover" />
         </div>
         <h1 class="text-3xl font-bold tracking-tight text-slate-800">LarCa$h</h1>
         <p class="text-slate-500 mt-2">Gerindo o patrimônio familiar juntos.</p>

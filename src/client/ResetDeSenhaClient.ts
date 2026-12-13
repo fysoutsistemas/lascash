@@ -7,13 +7,13 @@ export default class ResetDeSenhaClient {
 
   private URI: string = "/reset-senha";
 
-  public async gerarCodigoOTP(login: string): Promise<string> {
-    const response = await clientHttp.post(`${this.URI}/${login}`);
+  public async gerarCodigoOTP(login: string): Promise<string> {    
+    const response = await clientHttp.post(`${this.URI}/${login.toLowerCase()}`);
     return response.data.telefone;
   }
 
   public async validarCodigoPor(login: string, codigo: string): Promise<ResetDeSenha> {
-    let body = { 'login': login, 'codigo': codigo };
+    let body = { 'login': login.toLowerCase(), 'codigo': codigo };
     const response = await clientHttp.post(`${this.URI}/verificacao`, body);
     return plainToInstance(ResetDeSenha, response.data as ResetDeSenha);
   }
